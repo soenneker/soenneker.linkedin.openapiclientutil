@@ -21,13 +21,14 @@ public sealed class LinkedInOpenApiClientUtil : ILinkedInOpenApiClientUtil
 
     public LinkedInOpenApiClientUtil(ILinkedInOpenApiHttpClient httpClientUtil, IConfiguration configuration)
     {
-        _client = new AsyncSingleton<LinkedInOpenApiClient>(async token =>
+        _client = new AsyncSingleton<LinkedInOpenApiClient>((httpClientUtil, configuration), static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var (clientProvider, config) = ((ILinkedInOpenApiHttpClient, IConfiguration))state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var apiKey = configuration.GetStringStrict("LinkedIn:AccessToken");
-            string authHeaderName = configuration["LinkedIn:AuthHeaderName"] ?? "Authorization";
-            string authHeaderValueTemplate = configuration["LinkedIn:AuthHeaderValueTemplate"] ?? "Bearer {token}";
+            var apiKey = config.GetStringStrict("LinkedIn:AccessToken");
+            string authHeaderName = config["LinkedIn:AuthHeaderName"] ?? "Authorization";
+            string authHeaderValueTemplate = config["LinkedIn:AuthHeaderValueTemplate"] ?? "Bearer {token}";
             string authHeaderValue = authHeaderValueTemplate.Replace("{token}", apiKey, StringComparison.Ordinal);
 
             var requestAdapter = new HttpClientRequestAdapter(new GenericAuthenticationProvider(headerName: authHeaderName, headerValue: authHeaderValue),
