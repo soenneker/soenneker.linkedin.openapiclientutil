@@ -28,8 +28,8 @@ public sealed class LinkedInOpenApiClientUtil : ILinkedInOpenApiClientUtil
 
             var apiKey = config.GetStringStrict("LinkedIn:AccessToken");
             string authHeaderName = config["LinkedIn:AuthHeaderName"] ?? "Authorization";
-            string authHeaderValueTemplate = config["LinkedIn:AuthHeaderValueTemplate"] ?? "Bearer {token}";
-            string authHeaderValue = authHeaderValueTemplate.Replace("{token}", apiKey, StringComparison.Ordinal);
+            string? template = config["LinkedIn:AuthHeaderValueTemplate"];
+            string authHeaderValue = template is null ? "Bearer " + apiKey : template.Replace("{token}", apiKey, StringComparison.Ordinal);
 
             var requestAdapter = new HttpClientRequestAdapter(new GenericAuthenticationProvider(headerName: authHeaderName, headerValue: authHeaderValue),
                 httpClient: httpClient);
