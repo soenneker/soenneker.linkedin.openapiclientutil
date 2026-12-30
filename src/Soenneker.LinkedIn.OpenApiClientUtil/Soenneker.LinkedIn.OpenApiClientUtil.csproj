@@ -47,7 +47,7 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Kiota.GenericAuthenticationProvider" Version="11.0.72" />
-        <PackageReference Include="Soenneker.LinkedIn.HttpClients" Version="11.0.117" />
+        <PackageReference Include="Soenneker.LinkedIn.HttpClients" Version="11.0.119" />
         <PackageReference Include="Soenneker.LinkedIn.OpenApiClient" Version="11.0.122" />
     </ItemGroup>
 </Project>
